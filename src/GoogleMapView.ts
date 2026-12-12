@@ -201,6 +201,9 @@ function defineGoogleMapView(name: string, mode: '3d' | '2d') {
             const typed = ctrl as GoogleController;
 
             mapViewStateInternal(state).setController(ctrl);
+            // A design change redraws what the camera overlays read from the design
+            // (its attribution), as a camera change does.
+            mapViewStateInternal(state).setMapDesignTypeChangeListener(() => { cameraTick.value++; });
             mapViewStateInternal(state).setCameraPositionChangeListener(() => {
               cameraTick.value++;
             });
@@ -292,6 +295,7 @@ function defineGoogleMapView(name: string, mode: '3d' | '2d') {
 
         teardown = () => {
           cancelled = true;
+          mapViewStateInternal(state).setMapDesignTypeChangeListener(null);
           mapViewStateInternal(state).setCameraPositionChangeListener(null);
           mapViewStateInternal(state).setController(null);
           typedController.value = null;
