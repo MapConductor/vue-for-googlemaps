@@ -31,6 +31,7 @@ import {
   usePolylineTilingOptions,
   useCircleTilingOptions,
   useMarkerRenderingSupport,
+  stackInfoBubbles,
 } from '@mapconductor/js-sdk-vue/internal';
 import {
   mapViewStateInternal,
@@ -324,7 +325,7 @@ function defineGoogleMapView(name: string, mode: '3d' | '2d') {
                   })
                 : null,
               bubbleEntries.value.length > 0 && typed
-                ? h('div', { style: overlayLayer }, bubbleEntries.value.map((entry) => {
+                ? h('div', { style: overlayLayer }, stackInfoBubbles(bubbleEntries.value, state.cameraPosition).map((entry) => {
                     const screenOffset = typed.holder.toScreenOffset(entry.positionProvider());
                     if (!screenOffset) return null;
                     const icon = entry.icon;
